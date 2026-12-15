@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track RKMGEC Student Issue Status, Evaluation, and Action Taken">
+    <title>Track Your Issue | RKMGEC</title>
+
+    <link rel="stylesheet" href="/CSS/TrackIssue.css">
+</head>
+<body>
+    <main class="track-card">
+        <header class="college-header">
+            <img src="/ATTRIBUTES/logo.png" alt="RKMGEC College Logo" class="college-logo">
+            <h1>Student Issue Portal</h1>
+            <div class="college-name">RKMGEC</div>
+            <p class="college-address">
+                Ramkrishna Mahato Government Engineering College, Purulia
+            </p>
+        </header>
+
+        <section class="page-heading">
+            <h2>Track Your Issue</h2>
+            <p>
+                Enter your Reference ID to check how many applications have been
+                submitted for this problem, whether it has been evaluated, and
+                whether action has been taken by the concerned authority.
+            </p>
+        </section>
+
+        <form id="trackForm" class="search-form" novalidate>
+            <label for="refIdInput" class="search-label">
+                Reference ID <span class="required">*</span>
+            </label>
+            <div class="search-row">
+                <input type="text" id="refIdInput" name="reference_id"
+                       placeholder="Enter your Reference ID (e.g. RKM-2026-000125)"
+                       autocomplete="off" required>
+                <button type="submit" id="trackBtn" class="track-btn">
+                    Track Status
+                </button>
+            </div>
+        </form>
+
+        <div id="trackError" class="error-box" role="alert" aria-live="polite" hidden></div>
+
+        <section id="resultSection" class="result-section" aria-live="polite" hidden>
+            <div class="result-top">
+                <div>
+                    <div class="meta-caption">REFERENCE ID</div>
+                    <div id="resRefId" class="res-ref-id">—</div>
+                </div>
+                <span id="overallBadge" class="overall-badge">—</span>
+            </div>
+
+            <!-- Application Count, Evaluation & Action Taken Summary Cards -->
+            <div class="status-grid">
+                <div class="status-box is-info">
+                    <div class="status-box-header">
+                        <span class="status-title">Total Applications on This Problem</span>
+                        <span id="countPill" class="status-pill pill-info">—</span>
+                    </div>
+                    <p id="countDetail" class="status-detail">—</p>
+                </div>
+
+                <div id="evalCard" class="status-box">
+                    <div class="status-box-header">
+                        <span class="status-title">Application Evaluation</span>
+                        <span id="evalPill" class="status-pill">—</span>
+                    </div>
+                    <p id="evalDetail" class="status-detail">—</p>
+                </div>
+
+                <div id="actionCard" class="status-box full-span-box">
+                    <div class="status-box-header">
+                        <span class="status-title">Action Taken</span>
+                        <span id="actionPill" class="status-pill">—</span>
+                    </div>
+                    <p id="actionDetail" class="status-detail">—</p>
+                </div>
+            </div>
+
+            <!-- Workflow Progress Steps -->
+            <div class="timeline-card">
+                <h3>Application Progress</h3>
+                <ol class="steps-list">
+                    <li id="stepSubmitted" class="step-item">
+                        <span class="step-dot">1</span>
+                        <div class="step-content">
+                            <strong>Submitted</strong>
+                            <span id="stepSubmittedSub">Application received with supporting evidence.</span>
+                        </div>
+                    </li>
+                    <li id="stepEvaluated" class="step-item">
+                        <span class="step-dot">2</span>
+                        <div class="step-content">
+                            <strong>Evaluation</strong>
+                            <span id="stepEvaluatedSub">Pending review by concerned authority.</span>
+                        </div>
+                    </li>
+                    <li id="stepAction" class="step-item">
+                        <span class="step-dot">3</span>
+                        <div class="step-content">
+                            <strong>Action Taken</strong>
+                            <span id="stepActionSub">Awaiting resolution or field action.</span>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Issue Details -->
+            <div class="details-card">
+                <h3>Issue Details</h3>
+                <dl class="details-grid">
+                    <div>
+                        <dt>Category</dt>
+                        <dd id="resCategory">—</dd>
+                    </div>
+                    <div>
+                        <dt>Location</dt>
+                        <dd id="resLocation">—</dd>
+                    </div>
+                    <div>
+                        <dt>Submitted On</dt>
+                        <dd id="resDate">—</dd>
+                    </div>
+                    <div>
+                        <dt>Last Updated</dt>
+                        <dd id="resUpdated">—</dd>
+                    </div>
+                    <div class="full-span">
+                        <dt>Issue Title</dt>
+                        <dd id="resTitle">—</dd>
+                    </div>
+                    <div class="full-span">
+                        <dt>Authority Remarks / Action Summary</dt>
+                        <dd id="resRemarks" class="remarks-text">—</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <div class="back-link">
+            Need to report a new problem?
+            <a href="/HTML/StudentsIssues.html">Submit an Issue</a>
+        </div>
+
+        <footer class="page-footer">
+            © RKMGEC Student Portal | All Rights Reserved
+        </footer>
+    </main>
+
+    <script src="/JAVASCRIPT/TrackIssue.js" defer></script>
+</body>
+</html>

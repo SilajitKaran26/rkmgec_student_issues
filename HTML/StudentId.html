@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RKMGEC | Student Portal</title>
+<link rel="stylesheet" href="/CSS/StudentId.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">
+          <img src="/ATTRIBUTES/logo.png">
+        </div>
+        <h1>Welcome to Student Portal</h1>
+        <h3>RKMGEC</h3>
+        <p>Ramkrishna Mahato Government Engineering College,Purulia</p>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection">
+
+        <h2 class="section-title">Login to Your Account</h2>
+
+        <div class="role-tabs">
+            <button id="studentTab" class="active"
+                onclick="setRole('student')">Student</button>
+
+            <button id="authorityTab"
+                onclick="setRole('authority')">Authority</button>
+        </div>
+
+        <!-- STUDENT LOGIN -->
+        <form id="studentLogin" onsubmit="loginStudent(event)">
+
+            <div class="form-group">
+                <label>Email ID</label>
+                <input type="email" id="studentEmail"
+                    placeholder="Enter your registered email ID" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="studentDOB" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Student Login →
+            </button>
+        </form>
+
+        <!-- AUTHORITY LOGIN -->
+        <form id="authorityLogin" class="hidden"
+            onsubmit="loginAuthority(event)">
+
+            <div class="form-group">
+                <label>Department</label>
+                <select id="authorityDept" required>
+                    <option value="">Select Department</option>
+                    <option>CSE</option>
+                    <option>ECE</option>
+                    <option>EE</option>
+                    <option>ME</option>
+                    <option>CE</option>
+                    <option>BHS</option>
+                    <option>Administrative</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>HOD/HOI Email ID</label>
+                <input type="email" id="hodEmail"
+                    placeholder="Enter official HOD email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="hodPassword"
+                        placeholder="Enter your password" required>
+                    <button type="button" class="show-password"
+                        onclick="togglePassword('hodPassword',this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Authority Login →
+            </button>
+        </form>
+
+        <div class="footer-text">
+            Don't have an account?
+            <a onclick="showRegister()">Create Account / Register</a>
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION SECTION -->
+    <section id="registerSection" class="hidden">
+
+        <h2 class="section-title">Student Registration</h2>
+
+        <form id="registerForm" onsubmit="registerStudent(event)">
+
+            <div class="form-group">
+                <label>Student Full Name</label>
+                <input type="text" id="regName"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <div class="grid">
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="regDOB" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="regDept" required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>IT</option>
+                        <option>ECE</option>
+                        <option>EE</option>
+                        <option>ME</option>
+                        <option>CE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Academic Year</label>
+                    <select id="regYear" required>
+                        <option value="">Select Year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select id="regSem" required>
+                        <option value="">Select Semester</option>
+                        <option>1st Semester</option>
+                        <option>2nd Semester</option>
+                        <option>3rd Semester</option>
+                        <option>4th Semester</option>
+                        <option>5th Semester</option>
+                        <option>6th Semester</option>
+                        <option>7th Semester</option>
+                        <option>8th Semester</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Email ID</label>
+                <input type="email" id="regEmail"
+                    placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" id="regContact"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>University / College Roll Number</label>
+                <input type="text" id="regRoll"
+                    placeholder="Enter your roll number" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Register Account →
+            </button>
+
+        </form>
+
+        <div class="footer-text">
+            Already registered?
+            <a onclick="showLogin()">Back to Login</a>
+        </div>
+
+    </section>
+ 
+    <p class="notice">
+        © RKMGEC Student Portal | All Rights Reserved
+    </p>
+
+</div>
+<script src="/JAVASCRIPT/StudentId.js"></script>
+</body>
+</html>

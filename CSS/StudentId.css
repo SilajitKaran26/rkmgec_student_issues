@@ -1,0 +1,384 @@
+
+/* =========================================
+   RKMGEC STUDENT PORTAL
+   Complete Responsive CSS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f9fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #172b4d;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 575px;
+    background: #ffffff;
+    padding: 35px 45px;
+    border: 1px solid #e5eaf2;
+    border-radius: 17px;
+    box-shadow: 0 12px 40px rgba(25, 45, 80, 0.07);
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* FIXED COLLEGE LOGO */
+
+.logo {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    min-height: 90px;
+
+    margin: 0 auto 17px;
+    border-radius: 50%;
+
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    max-width: 90px;
+    max-height: 90px;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+}
+
+/* HEADER TEXT */
+
+.header h1 {
+    font-size: 25px;
+    font-weight: 750;
+    color: #172b4d;
+    line-height: 1.4;
+    margin: 0 0 7px;
+}
+
+.header h3 {
+    font-size: 15px;
+    color: #1457b8;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin: 5px 0;
+}
+
+.header p {
+    font-size: 13px;
+    color: #7c8797;
+    line-height: 1.6;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #1d3557;
+    margin-bottom: 20px;
+}
+
+/* LOGIN ROLE BUTTONS */
+
+.role-tabs {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 25px;
+}
+
+.role-tabs button {
+    flex: 1;
+    height: 49px;
+    border: 1px solid #dce3ed;
+    background: #ffffff;
+    color: #53647c;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.role-tabs button:hover {
+    border-color: #1457b8;
+    color: #1457b8;
+}
+
+.role-tabs button.active {
+    background: #1457b8;
+    color: #ffffff;
+    border-color: #1457b8;
+}
+
+/* FORM GROUP */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    color: #34445c;
+    margin-bottom: 8px;
+}
+
+/* INPUT AND SELECT */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+
+    outline: none;
+    background: #ffffff;
+    color: #25364e;
+
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #a0aabd;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2874d0;
+    box-shadow: 0 0 0 3px rgba(40, 116, 208, 0.10);
+}
+
+/* PASSWORD */
+
+.password-wrap {
+    display: flex;
+    gap: 8px;
+}
+
+.password-wrap input {
+    flex: 1;
+    min-width: 0;
+}
+
+.show-password {
+    padding: 0 13px;
+    border: 1px solid #dce3ed;
+    background: #f7f9fc;
+    color: #53647c;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* GRID REGISTRATION */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+}
+
+/* MAIN SUBMIT BUTTON */
+
+.submit-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px;
+
+    margin-top: 8px;
+
+    background: #1457b8;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+    background: #0e438e;
+    box-shadow: 0 5px 15px rgba(20, 87, 184, 0.16);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* FOOTER LINKS */
+
+.footer-text {
+    text-align: center;
+    font-size: 13px;
+    color: #718096;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.footer-text a {
+    color: #1457b8;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* COPYRIGHT */
+
+.notice {
+    font-size: 12px;
+    color: #8a929e;
+    text-align: center;
+    margin-top: 22px;
+    line-height: 1.6;
+}
+
+/* HIDE SECTIONS */
+
+.hidden {
+    display: none !important;
+}
+
+/* DATE INPUT */
+
+input[type="date"] {
+    color: #34445c;
+    cursor: pointer;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 768px) {
+
+    .container {
+        max-width: 520px;
+        padding: 30px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 15px 10px;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        padding: 25px 19px;
+        border-radius: 13px;
+    }
+
+    .logo {
+        width: 78px;
+        height: 78px;
+        min-width: 78px;
+        min-height: 78px;
+        margin-bottom: 15px;
+    }
+
+    .logo img {
+        max-width: 78px;
+        max-height: 78px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .header h3 {
+        font-size: 14px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    .role-tabs button {
+        font-size: 14px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 47px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 350px) {
+
+    .container {
+        padding: 22px 15px;
+    }
+
+    .header h1 {
+        font-size: 19px;
+    }
+
+    .role-tabs {
+        gap: 7px;
+    }
+
+    .role-tabs button {
+        font-size: 13px;
+    }
+}

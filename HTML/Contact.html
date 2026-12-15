@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | RKMGEC</title>
+<link rel="stylesheet" href="/CSS/Contact.css">
+
+</head>
+
+<body>
+
+<!-- ============================
+     HEADER
+============================ -->
+
+<header>
+
+    <div class="nav">
+
+        <nav>
+
+            <div id="logo">
+
+                <img src="/ATTRIBUTES/logo.png"
+                     alt="RKMGEC Logo">
+
+                <div class="logo-text">
+                    <strong>Ramkrishna Mahato</strong>
+                    <span>Government Engineering College</span>
+                </div>
+
+            </div>
+
+            <div class="nav-links">
+
+                <a href="./index.html">Home</a>
+
+                <a href="./StudentId.html">Student Login</a>
+
+                <a href="./Contact.html" class="active">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ============================
+     CONTACT FORM
+============================ -->
+
+<main>
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <div class="contact-heading">
+            
+            <div class="logo">
+          <img src="/ATTRIBUTES/logo.png">
+        </div>
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Ramkrishna Mahato Government Engineering College
+            </p>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+
+        <form id="contactForm">
+
+            <!-- RECIPIENT DROPDOWN -->
+
+            <div class="form-group">
+
+                <label for="recipient">
+                    Email To
+                </label>
+
+                <select id="recipient" name="recipient" required>
+
+                    <option value="">
+                        Select Recipient
+                    </option>
+
+                    <option value="Administrative">
+                        Administrative
+                    </option>
+
+                    <option value="Departmental HOD">
+                        Departmental HOD
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DEPARTMENT DROPDOWN -->
+
+            <div class="form-group hidden" id="departmentGroup">
+
+                <label for="department">
+                    Select Department
+                </label>
+
+                <select id="department" name="department">
+
+                    <option value="">
+                        Select Your Department
+                    </option>
+
+                    <option value="CSE">
+                        Computer Science & Engineering (CSE)
+                    </option>
+
+                    <option value="ECE">
+                        Electronics & Communication (ECE)
+                    </option>
+
+                    <option value="EE">
+                        Electrical Engineering (EE)
+                    </option>
+
+                    <option value="ME">
+                        Mechanical Engineering (ME)
+                    </option>
+
+                    <option value="CE">
+                        Civil Engineering (CE)
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MOBILE -->
+
+            <div class="form-group">
+
+                <label for="mobile">
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="Enter your 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    inputmode="numeric"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="form-group">
+
+                <label for="message">
+                    Message
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message here..."
+                    minlength="5"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="submit-btn">
+                Submit Message →
+            </button>
+
+            <div id="formMessage" class="form-message"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ============================
+     FOOTER
+============================ -->
+
+<footer>
+
+    <p>
+        © 2026 RKMGEC Student Portal | All Rights Reserved
+    </p>
+
+</footer>
+
+
+<script src="/JAVASCRIPT/Contact.js"></script>
+</body>
+</html>

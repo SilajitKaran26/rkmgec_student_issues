@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RKMGEC Student Issue and Grievance Submission Portal">
+    <title>Students' Issues | RKMGEC</title>
+
+    <link rel="stylesheet" href="/CSS/StudentsIssues.css">
+</head>
+<body>
+    <main class="issue-card">
+        <header class="college-header">
+            <img src="/ATTRIBUTES/logo.png" alt="RKMGEC College Logo" class="college-logo">
+            <h1>Student Issue Portal</h1>
+            <div class="college-name">RKMGEC</div>
+            <p class="college-address">
+                Ramkrishna Mahato Government Engineering College, Purulia
+            </p>
+        </header>
+
+        <section class="form-heading">
+            <h2>Submit Your Issue</h2>
+            <p>
+                We value your feedback. Report any college-related problem so
+                that the concerned authority can take appropriate action.
+            </p>
+        </section>
+
+        <div class="notice">
+            <strong>Important Instructions</strong><br>
+            Select <strong>Administrative Issue</strong> for common campus
+            facilities and college-wide problems. Select
+            <strong>Departmental Issue</strong> for problems related to your
+            registered academic department. Provide accurate details and
+            mandatory supporting evidence.
+        </div>
+
+        <section class="student-info" aria-labelledby="studentInfoHeading">
+            <h3 id="studentInfoHeading">Student Information</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" class="readonly-field"
+                           placeholder="Fetched from student account" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" class="readonly-field"
+                           placeholder="Fetched from student account" readonly>
+                </div>
+                <div class="form-group full-width">
+                    <label for="studentDepartment">Registered Department</label>
+                    <input type="text" id="studentDepartment" class="readonly-field"
+                           placeholder="Fetched from student account" readonly>
+                </div>
+            </div>
+        </section>
+
+        <form id="issueForm" action="/issues/submit" method="POST"
+              enctype="multipart/form-data" novalidate>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Issue Category <span class="required">*</span></label>
+                    <div class="category-options">
+                        <div class="category-option">
+                            <input type="radio" id="administrative" name="category"
+                                   value="Administrative" required>
+                            <label for="administrative">Administrative Issue</label>
+                        </div>
+                        <div class="category-option">
+                            <input type="radio" id="departmental" name="category"
+                                   value="Departmental" required>
+                            <label for="departmental">Departmental Issue</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="issueLocation">
+                        Issue Location <span class="required">*</span>
+                    </label>
+                    <select id="issueLocation" name="location" required disabled>
+                        <option value="">Select issue category first</option>
+                    </select>
+                    <small id="locationHelp" class="field-help">
+                        Choose a category to view the relevant locations.
+                    </small>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="issueTitle">
+                        Issue Title <span class="required">*</span>
+                    </label>
+                    <input type="text" id="issueTitle" name="title"
+                           placeholder="Enter a short title for your issue"
+                           maxlength="120" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="issueDescription">
+                        Describe Your Issue <span class="required">*</span>
+                    </label>
+                    <textarea id="issueDescription" name="description"
+                              placeholder="Explain your problem clearly, including relevant details..."
+                              minlength="10" maxlength="2000" required></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="issueFiles">
+                        Supporting Evidence <span class="required">*</span>
+                    </label>
+                    <div id="dropZone" class="upload-box" tabindex="0"
+                         role="button" aria-label="Upload supporting evidence. Click or drag and drop files here.">
+                        <input type="file" id="issueFiles" name="attachments"
+                               accept=".png,.jpg,.jpeg,.mp4" multiple required>
+
+                        <div class="cloud-icon-wrap" aria-hidden="true">
+                            <svg class="cloud-icon" viewBox="0 0 64 44" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M51.5 18.2C49.9 8.9 41.8 2 32 2C24.4 2 17.8 6.2 14.4 12.5C6.8 13.5 1 20 1 27.9C1 36.5 8 43.5 16.6 43.5H50.5C57.7 43.5 63.5 37.7 63.5 30.5C63.5 23.7 58.3 18.2 51.5 18.2Z"
+                                      fill="#E8F1FD" stroke="#1D5DB5" stroke-width="3"
+                                      stroke-linejoin="round"/>
+                                <path d="M32 34V18M32 18L25.5 24.5M32 18L38.5 24.5"
+                                      stroke="#1D5DB5" stroke-width="3" stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <p class="upload-cta">
+                            <strong>Click to upload</strong> or drag and drop files here
+                        </p>
+                        <p class="upload-limits">
+                            PNG/JPG: Maximum 20 MB per file.<br>
+                            MP4: Maximum 100 MB per file.
+                        </p>
+                        <div id="fileList" class="file-list" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <label class="confirmation" for="confirmDetails">
+                <input type="checkbox" id="confirmDetails"
+                       name="confirmation" value="yes" required>
+                <span>
+                    I confirm that the information provided is accurate and
+                    genuine to the best of my knowledge.
+                    <span class="required">*</span>
+                </span>
+            </label>
+
+            <div id="formMessage" class="form-message"
+                 role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="submit-btn" id="submitIssue">
+                Submit Issue <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        <div class="tracking-link">
+            Already submitted an issue?
+            <a href="./TrackIssue.html">Track Your Issue</a>
+        </div>
+
+        <footer class="page-footer">
+            © RKMGEC Student Portal | All Rights Reserved
+        </footer>
+    </main>
+
+    <!-- Successful Submission Modal -->
+    <div id="successModal" class="modal-backdrop" role="dialog"
+         aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-card">
+            <div class="success-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+
+            <h2 id="modalTitle" class="modal-title">Thank You!</h2>
+            <p class="modal-subtitle">Your issue has been submitted successfully.</p>
+
+            <hr class="modal-divider">
+
+            <div class="ref-label">YOUR REFERENCE ID</div>
+            <div id="referenceIdValue" class="ref-id">RKM-2026-000125</div>
+
+            <button type="button" id="copyRefBtn" class="copy-ref-btn">
+                Copy Reference ID
+            </button>
+            <div id="copyStatus" class="copy-status" role="status" aria-live="polite"></div>
+
+            <p class="modal-footer-note">Save this ID to track your issue.</p>
+
+            <button type="button" id="closeModalBtn" class="modal-done-btn">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script src="/JAVASCRIPT/StudentsIssues.js" defer></script>
+</body>
+</html>

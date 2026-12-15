@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | RKMGEC</title>
+    <link rel="stylesheet" href="/CSS/Dashboard.css">
+</head>
+<body>
+    <section class="workspace-section" aria-label="My Applications Workspace">
+        <!-- Top Row: Banner + Create / Submit Card -->
+        <div class="hero-row">
+            <div class="portal-banner">
+                <img src="/ATTRIBUTES/logo.png" alt="RKMGEC Logo" class="banner-logo"
+                     onerror="this.style.display='none'">
+                <div class="portal-banner-content">
+                    <span class="portal-eyebrow">RKMGEC STUDENT GRIEVANCE &amp; ISSUE PORTAL</span>
+                    <h2>My Applications</h2>
+                    <p>View and track your submitted campus and departmental issue applications.</p>
+                </div>
+            </div>
+
+            <a href="/HTML/StudentsIssues.html" class="create-card">
+                <div class="create-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="12" x2="12" y2="18"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <div class="create-card-text">
+                    <h3>Submit New Application</h3>
+                    <p>Report a campus facility or department issue with supporting evidence.</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Filter Tabs with Count Pills -->
+        <div class="filter-tabs" role="tablist" aria-label="Filter applications by status">
+            <button type="button" class="filter-tab" data-filter="submitted">
+                <span>Submitted</span>
+                <span class="count-pill pill-green" id="countSubmitted">0</span>
+            </button>
+
+            <button type="button" class="filter-tab" data-filter="evaluated">
+                <span>Evaluated</span>
+                <span class="count-pill pill-amber" id="countEvaluated">0</span>
+            </button>
+
+            <button type="button" class="filter-tab" data-filter="action_taken">
+                <span>Action Taken</span>
+                <span class="count-pill pill-gray" id="countActionTaken">0</span>
+            </button>
+
+            <button type="button" class="filter-tab active" data-filter="all">
+                <span>All Applications</span>
+                <span class="count-pill pill-blue" id="countAll">0</span>
+            </button>
+        </div>
+
+        <!-- Applications Table Card -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>REFERENCE ID</th>
+                            <th>CATEGORY &amp; LOCATION</th>
+                            <th>ISSUE TITLE</th>
+                            <th>PROBLEM APPLICATIONS</th>
+                            <th>STATUS</th>
+                            <th>EVALUATION</th>
+                            <th>ACTION TAKEN</th>
+                            <th>CREATED ON</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTbody">
+                        <tr id="emptyStateRow">
+                            <td colspan="8" class="empty-cell">
+                                No applications found yet. Submit an issue to see it listed here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <div id="tableSummary" class="table-summary">Showing 0 of 0 applications</div>
+                <div class="pagination-controls">
+                    <button type="button" class="page-btn" id="prevPageBtn" disabled aria-label="Previous page">&lsaquo;</button>
+                    <span id="pageIndicator" class="page-indicator">Page 1 of 1</span>
+                    <button type="button" class="page-btn" id="nextPageBtn" disabled aria-label="Next page">&rsaquo;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/JAVASCRIPT/Dashboard.js" defer></script>
+</body>
+</html>
